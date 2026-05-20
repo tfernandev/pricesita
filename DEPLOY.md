@@ -15,7 +15,7 @@ git commit -m "Portfolio Priscila García - sitio Astro"
 En [github.com/new](https://github.com/new) creá un repositorio **vacío** (sin README), por ejemplo: `priscila-garcia-portfolio`.
 
 ```powershell
-git remote add origin https://github.com/TU_USUARIO/priscila-garcia-portfolio.git
+git remote add origin https://github.com/tfernandev/priscila-garcia-portfolio.git
 git branch -M main
 git push -u origin main
 ```

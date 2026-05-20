@@ -8,6 +8,9 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   site: 'https://priscilagarcia.com',
+  devToolbar: {
+    enabled: false,
+  },
   compressHTML: true,
   build: {
     inlineStylesheets: 'auto',
