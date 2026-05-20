@@ -8,6 +8,9 @@ web/.astro/
 # Imagenes generadas en build (se crean con prebuild en Vercel)
 web/public/portfolio-hq/
 
+# Junction/copia local de assets (no duplicar en Git; Vercel usa portfolio/_assets)
+web/public/portfolio/
+
 # PDFs fuente (muy pesados; el sitio usa PNG/WebP en portfolio/_assets)
 **/*.pdf
 
