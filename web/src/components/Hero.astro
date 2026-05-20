@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import heroImage from '../assets/hero-prototype.png';
+import { meta } from '../lib/portfolio';
+import { UI } from '../lib/ui';
+---
+
+<section class="relative min-h-[100svh] flex items-end overflow-hidden bg-ink">
+  <Image
+    src={heroImage}
+    alt={`Prototipo - ${meta.clienta}`}
+    widths={[1200, 1600, 2000, 2400]}
+    sizes="100vw"
+    format="webp"
+    quality={92}
+    loading="eager"
+    fetchpriority="high"
+    class="absolute inset-0 w-full h-full object-cover object-center opacity-90"
+  />
+  <div
+    class="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent"
+    aria-hidden="true"
+  />
+  <div class="relative z-10 w-full max-w-7xl mx-auto px-6 pb-20 md:pb-28 pt-32">
+    <p class="text-cream/70 text-xs uppercase tracking-[0.35em] mb-4 animate-fade-up">
+      {UI.modelistaTag}
+    </p>
+    <h1 class="font-display text-cream text-5xl md:text-7xl lg:text-8xl leading-[0.95] max-w-4xl text-balance animate-fade-up-delay">
+      {meta.clienta}
+    </h1>
+    <p class="mt-6 text-cream/80 max-w-xl text-lg md:text-xl animate-fade-up-delay">
+      {meta.profesion}
+    </p>
+    <div class="mt-10 flex flex-wrap gap-4 animate-fade-up-delay">
+      <a
+        href="/colecciones/parcial-domiciliario-visceral"
+        class="inline-block bg-cream text-ink px-8 py-3 text-sm uppercase tracking-[0.2em] hover:bg-burgundy hover:text-cream transition-colors duration-300"
+      >
+        {UI.seeCollection}
+      </a>
+      <a
+        href="/colecciones"
+        class="inline-block border border-cream/50 text-cream px-8 py-3 text-sm uppercase tracking-[0.2em] hover:border-cream transition-colors"
+      >
+        {UI.portfolio}
+      </a>
+    </div>
+  </div>
+</section>

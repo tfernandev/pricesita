@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProyectosBySeccion, meta } from '../../lib/portfolio';
+import { UI } from '../../lib/ui';
+
+const items = getProyectosBySeccion('colecciones');
+---
+
+<BaseLayout title={UI.nav.colecciones} description={`${UI.nav.colecciones} - ${meta.clienta}`}>
+  <section class="pt-32 pb-24 max-w-7xl mx-auto px-6">
+    <p class="text-xs uppercase tracking-[0.3em] text-stone mb-3">Portfolio</p>
+    <h1 class="font-display text-5xl md:text-6xl text-ink mb-6">{UI.nav.colecciones}</h1>
+    <p class="text-stone max-w-2xl text-lg mb-16 leading-relaxed">{UI.sections.coleccionesLead}</p>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+      {items.map((p) => (
+        <ProjectCard proyecto={p} featured />
+      ))}
+    </div>
+  </section>
+</BaseLayout>

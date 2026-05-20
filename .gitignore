@@ -1,0 +1,26 @@
+# Dependencias
+web/node_modules/
+
+# Build Astro
+web/dist/
+web/.astro/
+
+# Imagenes generadas en build (se crean con prebuild en Vercel)
+web/public/portfolio-hq/
+
+# PDFs fuente (muy pesados; el sitio usa PNG/WebP en portfolio/_assets)
+**/*.pdf
+
+# Reportes locales
+web/lighthouse*.json
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+
+# Cache Python
+__pycache__/
+*.pyc

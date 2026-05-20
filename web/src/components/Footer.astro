@@ -1,0 +1,12 @@
+---
+import { meta } from '../lib/portfolio';
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-stone/30 mt-24">
+  <div class="mx-auto max-w-7xl px-6 py-12 flex flex-col md:flex-row justify-between gap-6 text-sm text-stone">
+    <p class="font-display text-xl text-ink">{meta.clienta}</p>
+    <p>{meta.profesion}</p>
+    <p>&copy; {year}</p>
+  </div>
+</footer>

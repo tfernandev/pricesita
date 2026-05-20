@@ -1,0 +1,64 @@
+---
+import type { Proyecto } from '../types/portfolio';
+import type { ImageSize } from '../lib/portfolio';
+import { assetUrl, assetSrcSet } from '../lib/portfolio';
+import { UI } from '../lib/ui';
+
+interface Props {
+  proyecto: Proyecto;
+  page: number;
+  size?: ImageSize;
+  priority?: boolean;
+  featured?: boolean;
+  class?: string;
+}
+
+const {
+  proyecto,
+  page,
+  size = 'full',
+  priority = false,
+  featured = false,
+  class: className = '',
+} = Astro.props;
+
+const src = assetUrl(proyecto, page, size);
+const srcSet = assetSrcSet(proyecto, page);
+const sizes = featured
+  ? '(min-width: 1024px) 1200px, 100vw'
+  : '(min-width: 768px) 50vw, 100vw';
+const alt = `${proyecto.titulo} - ${UI.plate} ${page}`;
+---
+
+<figure
+  class:list={[
+    'group/fig overflow-hidden rounded-sm bg-stone/10 ring-1 ring-stone/15',
+    featured && 'lg:col-span-2',
+    className,
+  ]}
+>
+  <button
+    type="button"
+    class="portfolio-lightbox-trigger block w-full cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-burgundy"
+    data-fullsrc={assetUrl(proyecto, page, 'full')}
+    data-caption={alt}
+    aria-label={`${UI.openViewer}: ${alt}`}
+  >
+    <img
+      src={src}
+      srcset={srcSet}
+      sizes={sizes}
+      alt={alt}
+      width={2200}
+      height={1600}
+      loading={priority ? 'eager' : 'lazy'}
+      decoding="async"
+      fetchpriority={priority ? 'high' : 'auto'}
+      class="w-full h-auto object-contain bg-cream/50 transition-transform duration-500 group-hover/fig:scale-[1.01]"
+    />
+  </button>
+  <figcaption class="px-3 py-2 flex justify-between items-center text-xs text-stone border-t border-stone/10">
+    <span>{UI.plate} {page}</span>
+    <span class="opacity-0 group-hover/fig:opacity-100 transition-opacity">{UI.openViewer}</span>
+  </figcaption>
+</figure>

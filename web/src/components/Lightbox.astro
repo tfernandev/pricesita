@@ -1,0 +1,69 @@
+---
+import { UI } from '../lib/ui';
+---
+
+<div
+  id="portfolio-lightbox"
+  class="fixed inset-0 z-[100] hidden items-center justify-center bg-ink/95 p-4 md:p-8"
+  role="dialog"
+  aria-modal="true"
+  aria-label={UI.openViewer}
+>
+  <button
+    type="button"
+    id="lightbox-close"
+    class="absolute top-4 right-4 text-cream text-sm uppercase tracking-widest hover:opacity-70 z-10"
+  >
+    {UI.closeViewer}
+  </button>
+  <figure class="max-w-[min(100%,1400px)] max-h-[90vh] flex flex-col items-center">
+    <img
+      id="lightbox-img"
+      src=""
+      alt=""
+      class="max-w-full max-h-[85vh] w-auto h-auto object-contain"
+    />
+    <figcaption id="lightbox-caption" class="mt-4 text-cream/80 text-sm text-center"></figcaption>
+  </figure>
+</div>
+
+<script>
+  const box = document.getElementById('portfolio-lightbox');
+  const img = document.getElementById('lightbox-img') as HTMLImageElement | null;
+  const caption = document.getElementById('lightbox-caption');
+  const closeBtn = document.getElementById('lightbox-close');
+
+  function open(src: string, text: string) {
+    if (!box || !img) return;
+    img.src = src;
+    img.alt = text;
+    if (caption) caption.textContent = text;
+    box.classList.remove('hidden');
+    box.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function close() {
+    if (!box || !img) return;
+    box.classList.add('hidden');
+    box.classList.remove('flex');
+    img.src = '';
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.portfolio-lightbox-trigger').forEach((el) => {
+    el.addEventListener('click', () => {
+      const src = el.getAttribute('data-fullsrc');
+      const cap = el.getAttribute('data-caption');
+      if (src) open(src, cap || '');
+    });
+  });
+
+  closeBtn?.addEventListener('click', close);
+  box?.addEventListener('click', (e) => {
+    if (e.target === box) close();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') close();
+  });
+</script>

@@ -1,0 +1,60 @@
+---
+import { meta } from '../lib/portfolio';
+import { UI } from '../lib/ui';
+
+const isHome = Astro.url.pathname === '/';
+const nav = [
+  { href: '/colecciones', label: UI.nav.colecciones },
+  { href: '/proceso', label: UI.nav.proceso },
+  { href: '/tecnico', label: UI.nav.tecnico },
+  { href: '/sobre', label: UI.nav.sobre },
+];
+---
+
+<header
+  class:list={[
+    'fixed top-0 inset-x-0 z-50 pointer-events-none',
+    isHome ? 'mix-blend-difference text-cream' : 'bg-cream/90 backdrop-blur-md text-ink border-b border-stone/20',
+  ]}
+>
+  <div class="mx-auto max-w-7xl px-6 py-6 flex items-center justify-between pointer-events-auto">
+    <a href="/" class="font-display text-2xl tracking-wide hover:opacity-80 transition-opacity">
+      {meta.clienta}
+    </a>
+    <nav class="hidden md:flex gap-8 text-sm uppercase tracking-[0.2em]">
+      {nav.map((item) => (
+        <a href={item.href} class="hover:opacity-70 transition-opacity">
+          {item.label}
+        </a>
+      ))}
+    </nav>
+    <button
+      type="button"
+      id="menu-toggle"
+      class="md:hidden text-sm uppercase tracking-widest"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      {UI.menu}
+    </button>
+  </div>
+  <nav
+    id="mobile-menu"
+    class="hidden md:hidden bg-ink/95 text-cream px-6 py-8 flex flex-col gap-4 pointer-events-auto"
+  >
+    {nav.map((item) => (
+      <a href={item.href} class="text-lg font-display">
+        {item.label}
+      </a>
+    ))}
+  </nav>
+</header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  toggle?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('hidden') === false;
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+</script>

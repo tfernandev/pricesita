@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectDetail from '../../components/ProjectDetail.astro';
+import { getProyectosBySeccion } from '../../lib/portfolio';
+
+export function getStaticPaths() {
+  return getProyectosBySeccion('colecciones').map((p) => ({
+    params: { slug: p.id },
+    props: { proyecto: p },
+  }));
+}
+
+const { proyecto } = Astro.props;
+---
+
+<BaseLayout title={proyecto.titulo} description={proyecto.resumen}>
+  <ProjectDetail proyecto={proyecto} seccion="colecciones" />
+</BaseLayout>

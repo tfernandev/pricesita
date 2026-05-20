@@ -1,0 +1,52 @@
+---
+import type { Proyecto } from '../types/portfolio';
+import { assetUrl, assetSrcSet, proyectoHref } from '../lib/portfolio';
+
+interface Props {
+  proyecto: Proyecto;
+  featured?: boolean;
+}
+
+const { proyecto, featured = false } = Astro.props;
+const thumbPage = proyecto.paginas_clave.find((p) => p >= 4) ?? proyecto.paginas_clave[0] ?? 1;
+const thumb = assetUrl(proyecto, thumbPage, 'md');
+const srcSet = assetSrcSet(proyecto, thumbPage);
+const href = proyectoHref(proyecto);
+---
+
+<article class:list={['group', featured && 'md:col-span-2']}>
+  <a href={href} class="block h-full">
+    <div
+      class:list={[
+        'relative overflow-hidden bg-stone/10 ring-1 ring-stone/15 rounded-sm',
+        featured ? 'aspect-[16/10] md:aspect-[2/1]' : 'aspect-[4/5]',
+      ]}
+    >
+      <img
+        src={thumb}
+        srcset={srcSet}
+        sizes={featured ? '(min-width:768px) 66vw, 100vw' : '(min-width:768px) 33vw, 100vw'}
+        alt={proyecto.titulo}
+        width={1400}
+        height={featured ? 700 : 1750}
+        loading="lazy"
+        decoding="async"
+        class="w-full h-full object-contain bg-cream/30 transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+      />
+      <div
+        class="absolute inset-0 bg-ink/0 group-hover:bg-ink/10 transition-colors duration-500 pointer-events-none"
+        aria-hidden="true"
+      />
+    </div>
+    <div class="mt-5 flex flex-col gap-2">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-xs uppercase tracking-[0.2em] text-stone">{proyecto.anio}</span>
+        <span class="text-xs text-burgundy">{proyecto.priscila_rol}</span>
+      </div>
+      <h3 class="font-display text-2xl md:text-3xl text-ink group-hover:text-burgundy transition-colors leading-tight">
+        {proyecto.titulo}
+      </h3>
+      <p class="text-sm text-stone line-clamp-2 leading-relaxed">{proyecto.resumen}</p>
+    </div>
+  </a>
+</article>

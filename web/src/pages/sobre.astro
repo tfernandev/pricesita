@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { meta, proyectos } from '../lib/portfolio';
+import { UI } from '../lib/ui';
+
+const propios = proyectos.filter((p) => p.priscila_rol === 'Autora principal').length;
+const colaborativos = proyectos.length - propios;
+---
+
+<BaseLayout title={UI.nav.sobre} description={`${UI.nav.sobre} ${meta.clienta}`}>
+  <section class="pt-32 pb-24 max-w-3xl mx-auto px-6">
+    <p class="text-xs uppercase tracking-[0.3em] text-stone mb-3">{UI.sections.sobreStudio}</p>
+    <h1 class="font-display text-5xl md:text-6xl text-ink mb-8">{UI.nav.sobre}</h1>
+    <div class="space-y-6 text-stone text-lg leading-relaxed">
+      <p>
+        <strong class="text-ink font-medium">{meta.clienta}</strong> es {meta.profesion.toLowerCase()}.
+        {UI.sections.sobreLine1}
+      </p>
+      <p>
+        {UI.sections.sobreIntro2} {proyectos.length} {UI.sections.sobreLine2} {propios} como autora principal y{' '}
+        {colaborativos} en equipo.
+      </p>
+    </div>
+    <div class="mt-16 grid gap-8 border-t border-stone/30 pt-12">
+      <div>
+        <h2 class="font-display text-2xl text-ink mb-4">{UI.sections.servicios}</h2>
+        <ul class="space-y-2 text-stone">
+          {UI.servicios.map((s) => (
+            <li>{s}</li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2 class="font-display text-2xl text-ink mb-4">{UI.sections.contacto}</h2>
+        <p class="text-stone text-sm">{UI.sections.contactoPlaceholder}</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

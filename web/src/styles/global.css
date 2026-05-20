@@ -1,0 +1,70 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --color-cream: #f5f0e8;
+  --color-ink: #1a1210;
+  --color-burgundy: #6b1f28;
+  --color-burgundy-deep: #4a1219;
+  --color-stone: #8a7f75;
+  --color-muted: #c4b8ad;
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth antialiased;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: system-ui, 'Segoe UI', sans-serif;
+  }
+
+  body {
+    font-family: var(--font-body);
+  }
+
+  ::selection {
+    background-color: var(--color-burgundy);
+    color: var(--color-cream);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-fade-up {
+    animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-fade-up-delay {
+    animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-up-delay {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
