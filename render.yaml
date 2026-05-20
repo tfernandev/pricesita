@@ -1,0 +1,16 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: priscila-garcia-portfolio
+    runtime: static
+    repo: https://github.com/tfernandev/pricesita
+    branch: main
+    buildCommand: cd web && pnpm install && pnpm run build
+    staticPublishPath: web/dist
+    buildFilter:
+      paths:
+        - web/**
+        - portfolio/**
+    envVars:
+      - key: NODE_VERSION
+        value: 22.12.0
